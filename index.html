@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grade Calculator</title>
+
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #2a0f0f, #3b1e1e);
+        }
+
+        .container {
+            background: #7e3333;
+            border-radius: 18px;
+            padding: 45px 35px;
+            width: 380px;
+            text-align: center;
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.6),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+
+        h2 {
+            color: #e5e7eb;
+            font-size: 26px;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+        }
+
+        .score-input {
+            width: 85%;
+            padding: 14px;
+            margin: 12px 0;
+            background: #ffffff;
+            border: 1px solid #532525;
+            border-radius: 10px;
+            color: #cbcdcf;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .score-input::placeholder {
+            color: #3d1d1d;
+        }
+
+        .score-input:focus {
+            outline: none;
+            border-color: #d43e4b;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+        }
+
+        .compute-btn {
+            width: 70%;
+            padding: 14px;
+            margin: 25px 0;
+            background: linear-gradient(135deg, #af1e1e, #771111);
+            border: none;
+            border-radius: 12px;
+            color: #f8fafc;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .compute-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(49, 4, 8, 0.35);
+        }
+
+        .results {
+            margin-top: 15px;
+        }
+
+        .result-bubble {
+            display: inline-block;
+            margin: 8px 6px;
+            padding: 12px 18px;
+            min-width: 130px;
+            background: #580b0b;
+            border-radius: 10px;
+            border: 1px solid #3b1e1e;
+            color: #e5e7eb;
+            font-size: 15px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Grade Calculator</h2>
+
+        <input id="score1" class="score-input" type="number" min="0" max="100" placeholder="Enter Score 1">
+        <input id="score2" class="score-input" type="number" min="0" max="100" placeholder="Enter Score 2">
+
+        <button class="compute-btn" py-click="compute_average">Compute</button>
+
+        <div class="results">
+            <div class="result-bubble">Average: <span id="average">--</span></div>
+            <div class="result-bubble">Passed?: <span id="result">--</span></div>
+            <div class="result-bubble">Grade: <span id="grade">--</span></div>
+        </div>
+    </div>
+
+    <script type="py" src="main.py"></script>
+</body>
+</html>
